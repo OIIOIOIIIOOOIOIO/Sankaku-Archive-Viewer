@@ -113,4 +113,16 @@ npm run dev
 
 ## License
 
-Private use only. All rights reserved.
+IDGAF LICENSE
+
+Copyright? What copyright? 
+
+Take this code. I don't care what you do with it.
+- Sell it? Sure.
+- Claim you wrote it? Go ahead.
+- Use it to take over the world? Good luck.
+
+I'm not responsible for anything. We never met. 
+This code fell from the sky. ☁️
+
+¯\_(ツ)_/¯
