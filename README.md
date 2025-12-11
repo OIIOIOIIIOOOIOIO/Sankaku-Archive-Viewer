@@ -2,6 +2,17 @@
 
 A high-performance image and video viewer with proxy functionality for Sankaku Complex archives.
 
+D 10 M 12 Y 2025
+
+📢 Due to upstream changes, the source platform has disabled access to hidden content retrieval. As a result, viewing hidden content is currently no longer possible with this tool. 🙈💀
+Because of this limitation, I've decided to make this project public and open source. 🎉🎊 You are free to fork this repository and build upon it without needing to ask for permission. 🍴🏃‍♂️💨
+If you manage to improve or upgrade this project, please consider sharing it with other users who might be interested in contributing or benefiting from your work! 🤝🔥👀
+
+Translated by Claude AI 🤖✨
+
+<img width="584" height="180" alt="ภาพ" src="https://github.com/user-attachments/assets/cae50ad5-eccf-46c4-b05d-3ba177e88dd9" />
+
+
 ## Features
 
 - 🖼️ Image viewer with zoom and pan functionality
