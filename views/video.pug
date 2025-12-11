@@ -1,0 +1,660 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    
+    // Video.js CSS
+    link(href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet")
+    // Video.js JS
+    script(src="https://vjs.zencdn.net/8.6.1/video.min.js")
+    
+    style.
+      :root {
+        /* Light theme variables */
+        --bg-primary: #ffffff;
+        --bg-secondary: #f8f8f8;
+        --text-primary: #000000;
+        --text-secondary: #666666;
+        --border-color: #000000;
+        --border-light: #cccccc;
+        --button-bg: #000000;
+        --button-text: #ffffff;
+        --button-hover: #333333;
+        --card-bg: #ffffff;
+      }
+
+      [data-theme="dark"] {
+        /* Dark theme variables */
+        --bg-primary: #000000;
+        --bg-secondary: #111111;
+        --text-primary: #ffffff;
+        --text-secondary: #aaaaaa;
+        --border-color: #333333;
+        --border-light: #444444;
+        --button-bg: #333333;
+        --button-text: #ffffff;
+        --button-hover: #555555;
+        --card-bg: #111111;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.5;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Header */
+      .header {
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+      }
+
+      .back-btn {
+        background: var(--button-bg);
+        color: var(--button-text);
+        border: 1px solid var(--border-color);
+        padding: 8px 16px;
+        text-decoration: none;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .back-btn:hover {
+        background: var(--button-hover);
+      }
+
+      .theme-toggle {
+        background: var(--button-bg);
+        color: var(--button-text);
+        border: 1px solid var(--border-color);
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        background: var(--button-hover);
+      }
+
+      h1 {
+        font-size: 24px;
+        font-weight: 400;
+      }
+
+      /* Video player container */
+      .video-container {
+        background: #000;
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+      }
+
+      /* GIF player container */
+      .gif-container {
+        background: #000;
+        border: 1px solid var(--border-color);
+        margin-bottom: 30px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .gif-player {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+      }
+
+      .gif-controls {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: white;
+        font-size: 14px;
+      }
+
+      .gif-control-btn {
+        background: #333;
+        border: 1px solid #555;
+        color: white;
+        padding: 5px 10px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: background 0.2s;
+      }
+
+      .gif-control-btn:hover {
+        background: #555;
+      }
+
+      .gif-control-btn.active {
+        background: #fff;
+        color: #000;
+      }
+
+      /* Video.js customization */
+      .video-js {
+        background-color: #000;
+      }
+
+      .video-js .vjs-control-bar {
+        background: rgba(0, 0, 0, 0.9);
+        border-top: 1px solid #333;
+      }
+
+      .video-js .vjs-button > .vjs-icon-placeholder:before {
+        color: #fff;
+      }
+
+      .video-js .vjs-progress-control .vjs-progress-holder {
+        background-color: #333;
+      }
+
+      .video-js .vjs-play-progress {
+        background-color: #fff;
+      }
+
+      .video-js .vjs-load-progress {
+        background-color: #666;
+      }
+
+      .video-js .vjs-volume-control .vjs-volume-bar {
+        background-color: #333;
+      }
+
+      .video-js .vjs-volume-level {
+        background-color: #fff;
+      }
+
+      .video-js .vjs-time-control {
+        color: #fff;
+      }
+
+      .video-js .vjs-menu {
+        background-color: #000;
+        border: 1px solid #333;
+      }
+
+      .video-js .vjs-menu-item {
+        color: #fff;
+        background-color: #000;
+      }
+
+      .video-js .vjs-menu-item:hover,
+      .video-js .vjs-menu-item.vjs-selected {
+        background-color: #333;
+      }
+
+      .video-js .vjs-big-play-button {
+        background-color: rgba(0, 0, 0, 0.8);
+        border: 2px solid #fff;
+        color: #fff;
+      }
+
+      .video-js .vjs-big-play-button:hover {
+        background-color: rgba(0, 0, 0, 0.9);
+      }
+
+      /* Video info */
+      .video-info {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .video-title {
+        font-size: 20px;
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+
+      .video-meta {
+        color: var(--text-secondary);
+        font-size: 14px;
+        margin-bottom: 15px;
+      }
+
+      .video-stats {
+        display: flex;
+        gap: 20px;
+        font-size: 14px;
+      }
+
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      /* Tags */
+      .tags-section {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .tags-title {
+        font-size: 16px;
+        margin-bottom: 15px;
+        font-weight: 500;
+      }
+
+      .tags-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color);
+        padding: 5px 10px;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .tag:hover {
+        background: var(--button-bg);
+        border-color: var(--border-light);
+      }
+
+      .tag.character { background: #2a1a3a; }
+      .tag.copyright { background: #1a2a3a; }
+      .tag.artist { background: #3a1a2a; }
+      .tag.general { background: #1e3a8a; }
+
+      /* Loading */
+      .loading {
+        text-align: center;
+        padding: 60px;
+        color: var(--text-secondary);
+      }
+
+      .spinner {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        border: 3px solid #333;
+        border-top: 3px solid #fff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 15px;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Error */
+      .error {
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        background: var(--card-bg);
+        text-align: center;
+        color: #ff6b6b;
+        transition: all 0.3s ease;
+      }
+
+      /* Mobile */
+      @media (max-width: 768px) {
+        .container {
+          padding: 10px;
+        }
+
+        .header {
+          flex-direction: column;
+          gap: 15px;
+          text-align: center;
+        }
+
+        .video-stats {
+          justify-content: center;
+        }
+      }
+
+  body(data-theme="dark")
+    .container
+      // Header
+      .header
+        button.back-btn(onclick="goBack()") Close Tab
+        h1 Video Player
+        button.theme-toggle#themeToggle 🌙 Dark
+
+      // Loading
+      #loadingState.loading
+        .spinner
+        p Loading video...
+
+      // Error
+      #errorState.error(style="display: none;")
+        h3 Error Loading Video
+        p#errorMessage Unable to load video content.
+
+      // Video Container
+      #videoContainer(style="display: none;")
+        // Video Player
+        .video-container
+          video#videoPlayer.video-js.vjs-default-skin(
+            controls
+            preload="auto"
+            width="100%"
+            height="600"
+            data-setup="{}"
+          )
+            p.vjs-no-js
+              | To view this video please enable JavaScript, and consider upgrading to a web browser that
+              a(href="https://videojs.com/html5-video-support/" target="_blank") supports HTML5 video
+              | .
+
+      // GIF Container
+      #gifContainer(style="display: none;")
+        .gif-container
+          img#gifPlayer.gif-player
+          .gif-controls
+            button#playPauseBtn.gif-control-btn ⏸ Pause
+            button#restartBtn.gif-control-btn 🔄 Restart
+            span.gif-status Playing...
+
+        // Video Info
+        .video-info
+          #videoTitle.video-title Loading...
+          #videoMeta.video-meta Loading...
+          #videoStats.video-stats
+            // Dynamic stats
+
+        // Tags
+        .tags-section
+          .tags-title Tags
+          #tagsContainer.tags-grid
+            // Dynamic tags
+
+    script.
+      // Theme management
+      function initTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+        updateThemeButton(savedTheme);
+      }
+
+      function toggleTheme() {
+        const currentTheme = document.body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeButton(newTheme);
+      }
+
+      function updateThemeButton(theme) {
+        const button = document.getElementById('themeToggle');
+        if (theme === 'dark') {
+          button.innerHTML = '🌙 Dark';
+        } else {
+          button.innerHTML = '☀️ Light';
+        }
+      }
+
+      function goBack() {
+        window.close();
+      }
+
+      function showError(message) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('videoContainer').style.display = 'none';
+        document.getElementById('gifContainer').style.display = 'none';
+        document.getElementById('errorState').style.display = 'block';
+        document.getElementById('errorMessage').textContent = message;
+      }
+
+      function isGifUrl(url) {
+        return url.toLowerCase().includes('.gif') || url.toLowerCase().includes('image/gif');
+      }
+
+      function initializeVideo() {
+        try {
+          // Get URL parameters
+          const urlParams = new URLSearchParams(window.location.search);
+          const videoUrl = urlParams.get('id');
+
+          if (!videoUrl) {
+            showError('No video URL provided in parameters');
+            return;
+          }
+
+          // Decode base64 URL
+          let decodedVideoUrl;
+
+          try {
+            decodedVideoUrl = atob(videoUrl);
+          } catch (e) {
+            showError('Invalid base64 encoded URL');
+            return;
+          }
+
+          console.log("Decoded Video URL:", decodedVideoUrl);
+
+          // Check if it's a GIF
+          if (isGifUrl(decodedVideoUrl)) {
+            initializeGif(decodedVideoUrl);
+            return;
+          }
+
+          // Validate URL
+          //- if (!decodedVideoUrl.startsWith('http://') && !decodedVideoUrl.startsWith('https://')) {
+          //-   showError('Invalid video URL format');
+          //-   return;
+          //- }
+
+          // Get video element
+          const videoElement = document.getElementById('videoPlayer');
+          
+          // Set video source using JavaScript
+          videoElement.src = decodedVideoUrl;
+
+          // Initialize Video.js player
+          const player = videojs('videoPlayer', {
+            fluid: true,
+            responsive: true,
+            controls: true,
+            preload: 'auto',
+            playbackRates: [0.5, 1, 1.25, 1.5, 2],
+            plugins: {}
+          });
+
+          // Handle player events
+          player.ready(function() {
+            console.log('Video.js player ready');
+            
+            // Hide loading, show video
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('videoContainer').style.display = 'block';
+            
+            // Update video info
+            updateVideoInfo(decodedVideoUrl);
+          });
+
+          player.on('error', function() {
+            const error = player.error();
+            console.error('Video error:', error);
+            showError(`Video playback error: ${error.message || 'Unknown error'}`);
+          });
+
+          player.on('loadstart', function() {
+            console.log('Video loading started');
+          });
+
+          player.on('canplay', function() {
+            console.log('Video can start playing');
+          });
+
+        } catch (error) {
+          console.error('Error initializing video:', error);
+          showError(`Initialization error: ${error.message}`);
+        }
+      }
+
+      function updateVideoInfo(url) {
+        // Extract ID from URL if possible
+        const urlParts = url.split('/');
+        const filename = urlParts[urlParts.length - 1];
+        
+        document.getElementById('videoTitle').textContent = `Video: ${filename}`;
+        document.getElementById('videoMeta').textContent = 'Streamed content';
+        
+        // Update stats
+        document.getElementById('videoStats').innerHTML = `
+          <div class="stat-item">
+            <span>📹 Streaming Mode</span>
+          </div>
+          <div class="stat-item">
+            <span>⚡ Adaptive Quality</span>
+          </div>
+        `;
+        
+        // Add some example tags
+        document.getElementById('tagsContainer').innerHTML = `
+          <span class="tag">streamed</span>
+          <span class="tag">video</span>
+          <span class="tag">media</span>
+        `;
+      }
+
+      function initializeGif(gifUrl) {
+        try {
+          // Get GIF element
+          const gifElement = document.getElementById('gifPlayer');
+          const gifContainer = document.getElementById('gifContainer');
+          
+          // Set GIF source
+          gifElement.src = gifUrl;
+          
+          // Show GIF container
+          document.getElementById('loadingState').style.display = 'none';
+          gifContainer.style.display = 'block';
+          
+          // Initialize GIF controls
+          initGifControls(gifElement);
+          
+          // Update video info for GIF
+          updateGifInfo(gifUrl);
+          
+        } catch (error) {
+          console.error('Error initializing GIF:', error);
+          showError(`GIF initialization error: ${error.message}`);
+        }
+      }
+
+      function initGifControls(gifElement) {
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const statusSpan = document.querySelector('.gif-status');
+        
+        let isPlaying = true;
+        let originalSrc = gifElement.src;
+        
+        // Play/Pause functionality
+        playPauseBtn.addEventListener('click', function() {
+          if (isPlaying) {
+            // Pause by creating a canvas with the current frame
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = gifElement.naturalWidth;
+            canvas.height = gifElement.naturalHeight;
+            ctx.drawImage(gifElement, 0, 0);
+            
+            gifElement.src = canvas.toDataURL();
+            playPauseBtn.innerHTML = '▶ Play';
+            statusSpan.textContent = 'Paused';
+            isPlaying = false;
+          } else {
+            // Resume by restoring original source
+            gifElement.src = originalSrc;
+            playPauseBtn.innerHTML = '⏸ Pause';
+            statusSpan.textContent = 'Playing...';
+            isPlaying = true;
+          }
+        });
+        
+        // Restart functionality
+        restartBtn.addEventListener('click', function() {
+          gifElement.src = originalSrc + '?' + Date.now(); // Add timestamp to force reload
+          if (!isPlaying) {
+            playPauseBtn.innerHTML = '⏸ Pause';
+            statusSpan.textContent = 'Playing...';
+            isPlaying = true;
+          }
+        });
+        
+        // Click on GIF to toggle play/pause
+        gifElement.addEventListener('click', function() {
+          playPauseBtn.click();
+        });
+      }
+
+      function updateGifInfo(url) {
+        // Extract filename from URL
+        const urlParts = url.split('/');
+        const filename = urlParts[urlParts.length - 1];
+        
+        document.getElementById('videoTitle').textContent = `GIF: ${filename}`;
+        document.getElementById('videoMeta').textContent = 'Animated GIF content';
+        
+        // Update stats
+        document.getElementById('videoStats').innerHTML = `
+          <div class="stat-item">
+            <span>🎨 Animated GIF</span>
+          </div>
+          <div class="stat-item">
+            <span>🔄 Looped</span>
+          </div>
+        `;
+        
+        // Add GIF-specific tags
+        document.getElementById('tagsContainer').innerHTML = `
+          <span class="tag">gif</span>
+          <span class="tag">animated</span>
+          <span class="tag">image</span>
+        `;
+      }
+
+      // Initialize on page load
+      document.addEventListener('DOMContentLoaded', () => {
+        // Initialize theme
+        initTheme();
+        
+        // Add theme toggle listener
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        
+        // Initialize video
+        initializeVideo();
+      });

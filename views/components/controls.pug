@@ -1,0 +1,27 @@
+.controls
+  .control-group
+    label Per page:
+    select#limitSelect
+      option(value="6") 6
+      option(value="12" selected) 12
+      option(value="24") 24
+      option(value="48") 48
+    
+    label Filter:
+    select#mediaFilter
+      option(value="all") All
+      option(value="image") Images
+      option(value="video") Videos
+      option(value="animated") Animated
+
+    label View:
+    select#viewMode
+      option(value="grid") Grid
+      option(value="theater") Theater
+  
+  .page-info
+    | Page 
+    span#currentPage 1
+    |  • 
+    span#totalPosts 0
+    |  items

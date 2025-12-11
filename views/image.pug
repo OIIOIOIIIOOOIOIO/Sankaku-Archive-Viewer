@@ -1,0 +1,695 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    
+    // Open Graph / Facebook Meta Tags
+    meta(property="og:type" content="website")
+    meta(property="og:title" content="Archive NEXT - Image Viewer")
+    meta(property="og:description" content="High quality image viewer with zoom functionality")
+    meta(property="og:site_name" content="Archive NEXT")
+    meta(property="og:locale" content="en_US")
+    
+    // Twitter Card Meta Tags
+    meta(name="twitter:card" content="summary_large_image")
+    meta(name="twitter:title" content="Archive NEXT - Image Viewer")
+    meta(name="twitter:description" content="High quality image viewer with zoom functionality")
+    
+    // Discord & General Meta Tags
+    meta(name="description" content="Archive NEXT - High quality image viewer with zoom, download, and sharing features")
+    meta(name="author" content="Archive NEXT")
+    meta(name="theme-color" content="#111111")
+    
+    // Dynamic meta tags will be updated by JavaScript
+    meta(property="og:url" content="" id="og-url")
+    meta(property="og:image" content="" id="og-image")
+    meta(property="og:image:width" content="" id="og-image-width")
+    meta(property="og:image:height" content="" id="og-image-height")
+    meta(name="twitter:image" content="" id="twitter-image")
+    
+    style.
+      :root {
+        --bg-primary: #111111;
+        --text-primary: #ffffff;
+        --text-secondary: #aaaaaa;
+        --border-color: #333333;
+        --button-bg: #333333;
+        --button-hover: #555555;
+      }
+
+      [data-theme="light"] {
+        --bg-primary: #ffffff;
+        --text-primary: #000000;
+        --text-secondary: #666666;
+        --border-color: #000000;
+        --button-bg: #000000;
+        --button-hover: #333333;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        overflow: hidden;
+      }
+
+      .viewer-container {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .viewer-header {
+        padding: 15px 20px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .viewer-title {
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .viewer-controls {
+        display: flex;
+        gap: 10px;
+      }
+
+      button {
+        background: var(--button-bg);
+        color: white;
+        border: 1px solid var(--border-color);
+        padding: 8px 15px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: background 0.2s;
+      }
+
+      button:hover {
+        background: var(--button-hover);
+      }
+
+      .viewer-main {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: auto;
+        padding: 20px;
+        position: relative;
+      }
+
+      .image-container {
+        max-width: 100%;
+        max-height: 100%;
+        position: relative;
+      }
+
+      #mainImage {
+        max-width: 100%;
+        max-height: calc(100vh - 100px);
+        object-fit: contain;
+        cursor: zoom-in;
+        transition: transform 0.3s ease;
+      }
+
+      #mainImage.zoomed {
+        cursor: zoom-out;
+        max-width: none;
+        max-height: none;
+      }
+
+      .loading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        border-top: 3px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      .viewer-info {
+        padding: 15px 20px;
+        border-top: 1px solid var(--border-color);
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-shrink: 0;
+      }
+
+      .image-meta {
+        display: flex;
+        gap: 20px;
+        color: var(--text-secondary);
+      }
+
+      .error {
+        text-align: center;
+        padding: 40px;
+        color: var(--text-secondary);
+      }
+
+      .zoom-controls {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        gap: 5px;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 5px;
+        border-radius: 5px;
+      }
+
+      .zoom-controls button {
+        padding: 5px 10px;
+        font-size: 18px;
+        min-width: 40px;
+      }
+
+      .share-controls {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        display: flex;
+        gap: 5px;
+        background: rgba(0, 0, 0, 0.8);
+        padding: 5px;
+        border-radius: 5px;
+      }
+
+      .share-btn {
+        padding: 8px 12px;
+        font-size: 12px;
+        min-width: auto;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        border-radius: 3px;
+        text-decoration: none;
+        color: white;
+        transition: background 0.2s;
+      }
+
+      .share-btn:hover {
+        background: var(--button-hover);
+        color: white;
+        text-decoration: none;
+      }
+
+      .share-btn.discord {
+        background: #5865F2;
+      }
+
+      .share-btn.discord:hover {
+        background: #4752C4;
+      }
+
+      .share-btn.twitter {
+        background: #1DA1F2;
+      }
+
+      .share-btn.twitter:hover {
+        background: #1A91DA;
+      }
+
+      .share-btn.facebook {
+        background: #1877F2;
+      }
+
+      .share-btn.facebook:hover {
+        background: #166FE5;
+      }
+
+      .share-btn.reddit {
+        background: #FF4500;
+      }
+
+      .share-btn.reddit:hover {
+        background: #E03D00;
+      }
+
+      .share-btn.copy {
+        background: #6B7280;
+      }
+
+      .share-btn.copy:hover {
+        background: #4B5563;
+      }
+
+      @media (max-width: 768px) {
+        .viewer-header {
+          padding: 10px 15px;
+        }
+
+        .viewer-title {
+          font-size: 14px;
+        }
+
+        button {
+          padding: 6px 12px;
+          font-size: 12px;
+        }
+
+        .zoom-controls {
+          bottom: 10px;
+          right: 10px;
+        }
+
+        .share-controls {
+          bottom: 10px;
+          left: 10px;
+          flex-direction: column;
+          gap: 3px;
+        }
+
+        .share-btn {
+          padding: 6px 8px;
+          font-size: 11px;
+        }
+      }
+
+  body(data-theme="dark")
+    .viewer-container
+      .viewer-header
+        .viewer-title
+          span#imageTitle Loading...
+        .viewer-controls
+          button#downloadBtn Download
+          button#newTabBtn Open Original
+          button#closeBtn Close
+      
+      .viewer-main
+        .loading#loadingState
+          .spinner
+          p Loading image...
+        
+        .image-container#imageContainer(style="display: none;")
+          img#mainImage(alt="Full size image")
+        
+        .error#errorState(style="display: none;")
+          p Failed to load image
+          button#retryBtn Retry
+      
+      .viewer-info
+        .image-meta
+          span#imageDimensions
+          span#imageSize
+          span#imageType
+        .viewer-controls
+          button#themeToggle 🌙 Dark
+
+    .zoom-controls
+      button#zoomOut -
+      button#zoomReset 100%
+      button#zoomIn +
+
+    .share-controls
+      button.share-btn.copy#copyBtn
+        span 📋
+        span Copy Link
+      a.share-btn.discord#discordBtn(href="#" target="_blank")
+        span 💬
+        span Discord
+      a.share-btn.twitter#twitterBtn(href="#" target="_blank")
+        span 🐦
+        span Twitter
+      a.share-btn.facebook#facebookBtn(href="#" target="_blank")
+        span 📘
+        span Facebook
+      a.share-btn.reddit#redditBtn(href="#" target="_blank")
+        span 🔴
+        span Reddit
+
+    script.
+      // Get image ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const imageId = urlParams.get('id');
+      let currentImageData = null;
+      let currentZoom = 1;
+      let isDragging = false;
+      let startX, startY, scrollLeft, scrollTop;
+
+      // Theme management
+      function initTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+        updateThemeButton(savedTheme);
+      }
+
+      function toggleTheme() {
+        const currentTheme = document.body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeButton(newTheme);
+      }
+
+      function updateThemeButton(theme) {
+        const button = document.getElementById('themeToggle');
+        if (theme === 'dark') {
+          button.innerHTML = '🌙 Dark';
+        } else {
+          button.innerHTML = '☀️ Light';
+        }
+      }
+
+      // Decode base64 image URL
+      function decodeImageUrl() {
+        if (!imageId) {
+          showError('No image ID provided');
+          return null;
+        }
+        try {
+          return atob(imageId);
+        } catch (e) {
+          showError('Invalid image ID');
+          return null;
+        }
+      }
+
+      // Update meta tags for social sharing
+      function updateMetaTags(imageUrl, imageTitle, width, height) {
+        const currentUrl = window.location.href;
+        const description = `${imageTitle} - ${width}×${height} - View high-quality image with zoom functionality`;
+        
+        // Update dynamic meta tags
+        document.getElementById('og-url').setAttribute('content', currentUrl);
+        document.getElementById('og-image').setAttribute('content', imageUrl);
+        document.getElementById('og-image-width').setAttribute('content', width);
+        document.getElementById('og-image-height').setAttribute('content', height);
+        document.getElementById('twitter-image').setAttribute('content', imageUrl);
+        
+        // Update title and description
+        document.title = `${imageTitle} - Archive NEXT`;
+        document.querySelector('meta[property="og:title"]').setAttribute('content', imageTitle);
+        document.querySelector('meta[property="og:description"]').setAttribute('content', description);
+        document.querySelector('meta[name="twitter:title"]').setAttribute('content', imageTitle);
+        document.querySelector('meta[name="twitter:description"]').setAttribute('content', description);
+        document.querySelector('meta[name="description"]').setAttribute('content', description);
+      }
+
+      // Update share button URLs
+      function updateShareButtons(imageUrl, imageTitle) {
+        const currentUrl = window.location.href;
+        const description = `Check out this image: ${imageTitle}`;
+        
+        // Discord (copy link - Discord auto-embeds)
+        document.getElementById('copyBtn').onclick = () => copyToClipboard(currentUrl);
+        
+        // Twitter
+        const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(description)}&url=${encodeURIComponent(currentUrl)}`;
+        document.getElementById('twitterBtn').href = twitterUrl;
+        
+        // Facebook
+        const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
+        document.getElementById('facebookBtn').href = facebookUrl;
+        
+        // Reddit
+        const redditUrl = `https://reddit.com/submit?url=${encodeURIComponent(currentUrl)}&title=${encodeURIComponent(imageTitle)}`;
+        document.getElementById('redditBtn').href = redditUrl;
+      }
+
+      // Copy to clipboard function
+      async function copyToClipboard(text) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Link copied to clipboard!');
+        } catch (err) {
+          // Fallback for older browsers
+          const textArea = document.createElement('textarea');
+          textArea.value = text;
+          document.body.appendChild(textArea);
+          textArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(textArea);
+          showToast('Link copied to clipboard!');
+        }
+      }
+
+      // Show toast notification
+      function showToast(message) {
+        // Remove existing toast if any
+        const existingToast = document.querySelector('.toast-notification');
+        if (existingToast) {
+          existingToast.remove();
+        }
+        
+        // Create new toast
+        const toast = document.createElement('div');
+        toast.className = 'toast-notification';
+        toast.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          background: #4CAF50;
+          color: white;
+          padding: 12px 20px;
+          border-radius: 5px;
+          font-size: 14px;
+          z-index: 10000;
+          animation: slideIn 0.3s ease;
+        `;
+        toast.textContent = message;
+        
+        // Add animation
+        const style = document.createElement('style');
+        style.textContent = `
+          @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+          }
+        `;
+        document.head.appendChild(style);
+        
+        document.body.appendChild(toast);
+        
+        // Remove after 3 seconds
+        setTimeout(() => {
+          toast.style.animation = 'slideIn 0.3s ease reverse';
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      // Load and display image
+      async function loadImage() {
+        const imageUrl = decodeImageUrl();
+        if (!imageUrl) return;
+
+        showLoading();
+
+        try {
+          const img = document.getElementById('mainImage');
+          const container = document.getElementById('imageContainer');
+          
+          // Create a new image to preload
+          const tempImg = new Image();
+          
+          tempImg.onload = function() {
+            // Update UI with image info
+            const imageTitle = `Image #${imageUrl.split('/').pop().split('.')[0]}`;
+            document.getElementById('imageTitle').textContent = imageTitle;
+            document.getElementById('imageDimensions').textContent = `${tempImg.naturalWidth} × ${tempImg.naturalHeight}`;
+            document.getElementById('imageType').textContent = imageUrl.split('.').pop().toUpperCase();
+            
+            // Calculate file size (approximate)
+            const sizeInMB = (tempImg.naturalWidth * tempImg.naturalHeight * 4 / 1024 / 1024).toFixed(1);
+            document.getElementById('imageSize').textContent = `~${sizeInMB} MB`;
+            
+            // Update meta tags for sharing
+            updateMetaTags(imageUrl, imageTitle, tempImg.naturalWidth, tempImg.naturalHeight);
+            
+            // Update share buttons
+            updateShareButtons(imageUrl, imageTitle);
+            
+            // Set the image source and show it
+            img.src = imageUrl;
+            hideLoading();
+            container.style.display = 'block';
+          };
+          
+          tempImg.onerror = function() {
+            showError('Failed to load image');
+          };
+          
+          // Start loading
+          tempImg.src = imageUrl;
+          
+        } catch (error) {
+          console.error('Error loading image:', error);
+          showError('Failed to load image');
+        }
+      }
+
+      // UI state management
+      function showLoading() {
+        document.getElementById('loadingState').style.display = 'block';
+        document.getElementById('imageContainer').style.display = 'none';
+        document.getElementById('errorState').style.display = 'none';
+      }
+
+      function hideLoading() {
+        document.getElementById('loadingState').style.display = 'none';
+      }
+
+      function showError(message) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('imageContainer').style.display = 'none';
+        document.getElementById('errorState').style.display = 'block';
+        document.querySelector('#errorState p').textContent = message;
+      }
+
+      // Zoom functionality
+      function setZoom(zoom) {
+        currentZoom = Math.max(0.5, Math.min(5, zoom));
+        const img = document.getElementById('mainImage');
+        img.style.transform = `scale(${currentZoom})`;
+        
+        if (currentZoom > 1) {
+          img.classList.add('zoomed');
+          document.querySelector('.viewer-main').style.cursor = 'grab';
+        } else {
+          img.classList.remove('zoomed');
+          document.querySelector('.viewer-main').style.cursor = 'default';
+        }
+        
+        document.getElementById('zoomReset').textContent = `${Math.round(currentZoom * 100)}%`;
+      }
+
+      // Pan functionality for zoomed images
+      function initPan() {
+        const viewerMain = document.querySelector('.viewer-main');
+        
+        viewerMain.addEventListener('mousedown', (e) => {
+          if (currentZoom <= 1) return;
+          isDragging = true;
+          viewerMain.style.cursor = 'grabbing';
+          startX = e.pageX - viewerMain.offsetLeft;
+          startY = e.pageY - viewerMain.offsetTop;
+          scrollLeft = viewerMain.scrollLeft;
+          scrollTop = viewerMain.scrollTop;
+        });
+
+        viewerMain.addEventListener('mouseleave', () => {
+          isDragging = false;
+          if (currentZoom > 1) viewerMain.style.cursor = 'grab';
+        });
+
+        viewerMain.addEventListener('mouseup', () => {
+          isDragging = false;
+          if (currentZoom > 1) viewerMain.style.cursor = 'grab';
+        });
+
+        viewerMain.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          e.preventDefault();
+          const x = e.pageX - viewerMain.offsetLeft;
+          const y = e.pageY - viewerMain.offsetTop;
+          const walkX = (x - startX) * 2;
+          const walkY = (y - startY) * 2;
+          viewerMain.scrollLeft = scrollLeft - walkX;
+          viewerMain.scrollTop = scrollTop - walkY;
+        });
+      }
+
+      // Event listeners
+      document.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        loadImage();
+        initPan();
+
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+        // Control buttons
+        document.getElementById('closeBtn').addEventListener('click', () => {
+          window.close();
+        });
+
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+          const imageUrl = decodeImageUrl();
+          if (imageUrl) {
+            const a = document.createElement('a');
+            a.href = imageUrl;
+            a.download = imageUrl.split('/').pop();
+            a.click();
+          }
+        });
+
+        document.getElementById('newTabBtn').addEventListener('click', () => {
+          const imageUrl = decodeImageUrl();
+          if (imageUrl) {
+            window.open(imageUrl, '_blank');
+          }
+        });
+
+        document.getElementById('retryBtn').addEventListener('click', () => {
+          loadImage();
+        });
+
+        // Zoom controls
+        document.getElementById('zoomIn').addEventListener('click', () => {
+          setZoom(currentZoom + 0.25);
+        });
+
+        document.getElementById('zoomOut').addEventListener('click', () => {
+          setZoom(currentZoom - 0.25);
+        });
+
+        document.getElementById('zoomReset').addEventListener('click', () => {
+          setZoom(1);
+        });
+
+        // Double click to toggle zoom
+        document.getElementById('mainImage').addEventListener('dblclick', () => {
+          if (currentZoom === 1) {
+            setZoom(2);
+          } else {
+            setZoom(1);
+          }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+          switch(e.key) {
+            case 'Escape':
+              window.close();
+              break;
+            case '+':
+            case '=':
+              setZoom(currentZoom + 0.25);
+              break;
+            case '-':
+            case '_':
+              setZoom(currentZoom - 0.25);
+              break;
+            case '0':
+              setZoom(1);
+              break;
+          }
+        });
+      });

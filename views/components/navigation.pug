@@ -1,0 +1,17 @@
+mixin navigation(position)
+  - var idSuffix = position === 'bottom' ? 'Bottom' : ''
+  .nav(id=`navigation${position === 'bottom' ? 'Bottom' : 'Top'}` class="hidden")
+    if position === 'top'
+      .nav-group
+        button#prevBtn ← Previous
+        button#firstBtn First
+      .page-info
+        | Token: 
+        code#currentToken start
+      button#nextBtn Next →
+    else
+      button(id=`prevBtn${idSuffix}`) ← Previous
+      .page-info
+        | Page 
+        span(id=`currentPage${idSuffix}`) 1
+      button(id=`nextBtn${idSuffix}`) Next →

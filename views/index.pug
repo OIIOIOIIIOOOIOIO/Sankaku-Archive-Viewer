@@ -1,0 +1,53 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    
+    // Video.js CSS
+    link(href="https://vjs.zencdn.net/8.6.1/video-js.css" rel="stylesheet")
+    // Video.js JS
+    script(src="https://vjs.zencdn.net/8.6.1/video.min.js")
+    
+    // Custom CSS
+    link(href="/css/styles.css" rel="stylesheet")
+
+  body(data-theme="dark")
+    .container
+      // Header
+      include ./components/header
+      
+      // Search
+      include ./components/search
+      
+      // Controls
+      include ./components/controls
+      
+      // Loading
+      include ./components/loading
+      
+      // Error
+      include ./components/error
+      
+      // Theater Mode
+      include ./components/theater
+      
+      // Navigation Top
+      include ./components/navigation
+      +navigation('top')
+      
+      // Grid
+      include ./components/grid
+      
+      // Navigation Bottom
+      +navigation('bottom')
+      
+      // No Results
+      include ./components/no-results
+    
+    // Toast
+    include ./components/toast
+    
+    // Gallery JavaScript
+    script(src="/js/gallery.js")

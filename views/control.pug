@@ -1,0 +1,575 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Control Panel - Archive NEXT
+    
+    style.
+      :root {
+        --bg-primary: #111111;
+        --text-primary: #ffffff;
+        --text-secondary: #aaaaaa;
+        --border-color: #333333;
+        --button-bg: #333333;
+        --button-hover: #555555;
+        --card-bg: #1a1a1a;
+        --success-color: #4CAF50;
+        --error-color: #f44336;
+        --warning-color: #ff9800;
+      }
+
+      [data-theme="light"] {
+        --bg-primary: #ffffff;
+        --text-primary: #000000;
+        --text-secondary: #666666;
+        --border-color: #000000;
+        --button-bg: #000000;
+        --button-hover: #333333;
+        --card-bg: #f8f8f8;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 32px;
+        font-weight: 300;
+        margin-bottom: 30px;
+        text-align: center;
+        position: relative;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: 400;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .theme-toggle {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--button-bg);
+        color: white;
+        border: 1px solid var(--border-color);
+        padding: 8px 12px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: all 0.3s ease;
+      }
+
+      .theme-toggle:hover {
+        background: var(--button-hover);
+      }
+
+      .nav-buttons {
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .nav-buttons a {
+        display: inline-block;
+        background: var(--button-bg);
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        margin: 0 5px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+      }
+
+      .nav-buttons a:hover {
+        background: var(--button-hover);
+      }
+
+      .control-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .control-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        transition: all 0.3s ease;
+      }
+
+      .control-card:hover {
+        border-color: var(--text-secondary);
+      }
+
+      .control-card h3 {
+        font-size: 18px;
+        font-weight: 400;
+        margin-bottom: 15px;
+      }
+
+      .control-card p {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 15px;
+      }
+
+      button {
+        background: var(--button-bg);
+        color: white;
+        border: 1px solid var(--border-color);
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        width: 100%;
+      }
+
+      button:hover {
+        background: var(--button-hover);
+      }
+
+      button:disabled {
+        background: var(--text-secondary);
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+
+      button.danger {
+        background: var(--error-color);
+        border-color: var(--error-color);
+      }
+
+      button.danger:hover {
+        background: #d32f2f;
+      }
+
+      button.warning {
+        background: var(--warning-color);
+        border-color: var(--warning-color);
+      }
+
+      button.warning:hover {
+        background: #f57c00;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        padding: 15px;
+        text-align: center;
+      }
+
+      .stat-value {
+        font-size: 28px;
+        font-weight: 300;
+        margin-bottom: 5px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+      }
+
+      .log-area {
+        background: #000;
+        color: #0f0;
+        font-family: monospace;
+        font-size: 12px;
+        padding: 15px;
+        height: 200px;
+        overflow-y: auto;
+        border: 1px solid var(--border-color);
+        margin-top: 20px;
+      }
+
+      .log-entry {
+        margin-bottom: 5px;
+      }
+
+      .log-time {
+        color: #999;
+        margin-right: 10px;
+      }
+
+      .toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--success-color);
+        color: white;
+        padding: 12px 20px;
+        border-radius: 5px;
+        font-size: 14px;
+        z-index: 1000;
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+      }
+
+      .toast.show {
+        transform: translateX(0);
+      }
+
+      .toast.error {
+        background: var(--error-color);
+      }
+
+      .toast.warning {
+        background: var(--warning-color);
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #fff;
+        border-top-color: transparent;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin-left: 10px;
+        vertical-align: middle;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 10px;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+
+        .control-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-buttons a {
+          display: block;
+          margin: 5px 0;
+        }
+      }
+
+  body(data-theme="dark")
+    .container
+      h1 Control Panel - Archive NEXT
+
+      .nav-buttons
+        a(href="/") 🏠 Gallery
+        a(href="/cache-stats") 📊 Cache Stats
+        a#refreshStats(href="#") 🔄 Refresh
+        
+      session.theme-toggle#themeToggle 🌙 Dark
+
+      // Cache Statistics
+      section
+        h2 📊 Cache Statistics
+        .stats-grid
+          .stat-card
+            .stat-value#totalKeys 0
+            .stat-label Total Keys
+          .stat-card
+            .stat-value#apiKeys 0
+            .stat-label API Cache
+          .stat-card
+            .stat-value#mediaKeys 0
+            .stat-label Media Cache
+          .stat-card
+            .stat-value#memoryUsage 0 MB
+            .stat-label Memory Usage
+
+      // Cache Control
+      section
+        h2 🗑️ Cache Management
+        .control-grid
+          .control-card
+            h3 Clear All Cache
+            p Remove all cached data from Redis/Dragonfly
+            button.danger#clearAllCache Clear All Cache
+          
+          .control-card
+            h3 Clear API Cache
+            p Remove only API response cache
+            button.warning#clearApiCache Clear API Cache
+          
+          .control-card
+            h3 Clear Media Cache
+            p Remove only cached images and videos
+            button.warning#clearMediaCache Clear Media Cache
+          
+          .control-card
+            h3 Clear Tag Suggestions
+            p Remove cached tag autocomplete data
+            button#clearTagCache Clear Tag Cache
+
+      // Server Control
+      section
+        h2 🖥️ Server Control
+        .control-grid
+          .control-card
+            h3 Server Status
+            p
+              | Status: 
+              span#serverStatus.stat-value(style="color: var(--success-color);") Online
+            p
+              | Uptime: 
+              span#serverUptime 0h 0m
+            p
+              | Port: 
+              span#serverPort= process.env.PORT || 3000
+          
+          .control-card
+            h3 Redis Connection
+            p
+              | Status: 
+              span#redisStatus(style="color: var(--success-color);") Connected
+            p
+              | URL: 
+              span#redisUrl(style="font-size: 11px;") Loading...
+            button#testRedis Test Connection
+
+      // Activity Log
+      section
+        h2 📜 Activity Log
+        .log-area#activityLog
+          .log-entry
+            span.log-time [00:00:00]
+            span System ready
+
+    .toast#toast
+      span#toastMessage
+
+    script.
+      let stats = {};
+      let logEntries = [];
+
+      // Theme management
+      function initTheme() {
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.body.setAttribute('data-theme', savedTheme);
+        updateThemeButton(savedTheme);
+      }
+
+      function toggleTheme() {
+        const currentTheme = document.body.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.body.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeButton(newTheme);
+      }
+
+      function updateThemeButton(theme) {
+        const button = document.getElementById('themeToggle');
+        if (theme === 'dark') {
+          button.innerHTML = '🌙 Dark';
+        } else {
+          button.innerHTML = '☀️ Light';
+        }
+      }
+
+      // Toast notifications
+      function showToast(message, type = 'success') {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toastMessage');
+        
+        toast.className = 'toast ' + type;
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+
+      // Activity log
+      function addLog(message, type = 'info') {
+        const now = new Date();
+        const time = now.toTimeString().split(' ')[0];
+        const logArea = document.getElementById('activityLog');
+        
+        const entry = document.createElement('div');
+        entry.className = 'log-entry';
+        entry.innerHTML = `<span class="log-time">[${time}]</span><span>${message}</span>`;
+        
+        logArea.appendChild(entry);
+        logArea.scrollTop = logArea.scrollHeight;
+        
+        // Keep only last 100 entries
+        while (logArea.children.length > 100) {
+          logArea.removeChild(logArea.firstChild);
+        }
+      }
+
+      // Load cache statistics
+      async function loadStats() {
+        try {
+          addLog('Fetching cache statistics...');
+          const response = await fetch('/cache-stats');
+          const data = await response.json();
+          
+          stats = data;
+          
+          document.getElementById('totalKeys').textContent = data.total_keys || 0;
+          document.getElementById('apiKeys').textContent = data.api_cache_keys || 0;
+          document.getElementById('mediaKeys').textContent = data.media_cache_keys || 0;
+          
+          // Parse memory usage from Redis info
+          if (data.memory_info) {
+            const match = data.memory_info.match(/used_memory_human:(\d+\.?\d*[GMK]?B?)/);
+            if (match) {
+              document.getElementById('memoryUsage').textContent = match[1];
+            }
+          }
+          
+          addLog(`Stats loaded: ${data.total_keys} keys in cache`);
+        } catch (error) {
+          console.error('Error loading stats:', error);
+          addLog('Error loading cache statistics', 'error');
+          showToast('Failed to load statistics', 'error');
+        }
+      }
+
+      // Clear cache functions
+      async function clearCache(type) {
+        const confirmMsg = type === 'all' ? 
+          'Are you sure you want to clear ALL cache? This cannot be undone.' :
+          `Are you sure you want to clear ${type} cache?`;
+          
+        if (!confirm(confirmMsg)) return;
+        
+        const button = event.target;
+        button.disabled = true;
+        button.innerHTML = button.textContent + '<span class="loading-spinner"></span>';
+        
+        try {
+          addLog(`Clearing ${type} cache...`);
+          
+          const response = await fetch('/control/clear-cache', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ type })
+          });
+          
+          const result = await response.json();
+          
+          if (result.success) {
+            showToast(`${type} cache cleared successfully!`);
+            addLog(`${type} cache cleared: ${result.cleared} keys removed`);
+            loadStats(); // Reload statistics
+          } else {
+            throw new Error(result.error || 'Unknown error');
+          }
+        } catch (error) {
+          console.error('Error clearing cache:', error);
+          showToast(`Failed to clear ${type} cache`, 'error');
+          addLog(`Error clearing ${type} cache: ${error.message}`, 'error');
+        } finally {
+          button.disabled = false;
+          button.innerHTML = button.textContent.replace('<span class="loading-spinner"></span>', '');
+        }
+      }
+
+      // Test Redis connection
+      async function testRedisConnection() {
+        const button = event.target;
+        button.disabled = true;
+        
+        try {
+          addLog('Testing Redis connection...');
+          
+          const response = await fetch('/control/test-redis');
+          const result = await response.json();
+          
+          if (result.connected) {
+            showToast('Redis connection successful!');
+            addLog('Redis connection test passed');
+            document.getElementById('redisStatus').textContent = 'Connected';
+            document.getElementById('redisStatus').style.color = 'var(--success-color)';
+          } else {
+            throw new Error('Connection failed');
+          }
+        } catch (error) {
+          showToast('Redis connection failed', 'error');
+          addLog('Redis connection test failed', 'error');
+          document.getElementById('redisStatus').textContent = 'Disconnected';
+          document.getElementById('redisStatus').style.color = 'var(--error-color)';
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      // Get server info
+      async function loadServerInfo() {
+        try {
+          const response = await fetch('/control/server-info');
+          const data = await response.json();
+          
+          document.getElementById('serverUptime').textContent = data.uptime || '0h 0m';
+          document.getElementById('redisUrl').textContent = data.redisUrl || 'Not configured';
+          
+        } catch (error) {
+          console.error('Error loading server info:', error);
+        }
+      }
+
+      // Event listeners
+      document.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        loadStats();
+        loadServerInfo();
+        
+        // Theme toggle
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        
+        // Refresh stats
+        document.getElementById('refreshStats').addEventListener('click', (e) => {
+          e.preventDefault();
+          loadStats();
+          showToast('Statistics refreshed');
+        });
+        
+        // Clear cache buttons
+        document.getElementById('clearAllCache').addEventListener('click', () => clearCache('all'));
+        document.getElementById('clearApiCache').addEventListener('click', () => clearCache('api'));
+        document.getElementById('clearMediaCache').addEventListener('click', () => clearCache('media'));
+        document.getElementById('clearTagCache').addEventListener('click', () => clearCache('tags'));
+        
+        // Test Redis
+        document.getElementById('testRedis').addEventListener('click', testRedisConnection);
+        
+        // Auto refresh stats every 30 seconds
+        setInterval(loadStats, 30000);
+        
+        addLog('Control panel initialized');
+      });

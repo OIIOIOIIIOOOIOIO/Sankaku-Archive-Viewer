@@ -1,0 +1,957 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    
+    // Plyr CSS
+    link(href="https://cdn.plyr.io/3.7.8/plyr.css" rel="stylesheet")
+    // Plyr JS
+    script(src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js")
+    
+    style.
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #000;
+        color: #fff;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      /* Header */
+      .header {
+        border: 1px solid #fff;
+        background: #000;
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .close-btn {
+        padding: 8px 16px;
+        background: #fff;
+        color: #000;
+        border: 1px solid #fff;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: normal;
+        transition: all 0.2s;
+      }
+
+      .close-btn:hover {
+        background: #e0e0e0;
+      }
+
+      .post-title {
+        font-size: 24px;
+        font-weight: normal;
+      }
+
+      /* Main Grid */
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 20px;
+      }
+
+      /* Video Container */
+      .video-panel {
+        border: 1px solid #fff;
+        background: #000;
+      }
+
+      .video-container {
+        position: relative;
+        width: 100%;
+        background: #000;
+      }
+
+      /* GIF player container */
+      .gif-container {
+        background: #000;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .gif-player {
+        max-width: 100%;
+        height: auto;
+        cursor: pointer;
+        max-height: 80vh;
+        object-fit: contain;
+      }
+
+      .gif-controls {
+        width: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: white;
+        font-size: 14px;
+        border-top: 1px solid #333;
+      }
+
+      .gif-control-btn {
+        background: #333;
+        border: 1px solid #555;
+        color: white;
+        padding: 5px 10px;
+        cursor: pointer;
+        font-size: 12px;
+        transition: background 0.2s;
+      }
+
+      .gif-control-btn:hover {
+        background: #555;
+      }
+
+      /* Plyr customization */
+      .plyr {
+        width: 100%;
+        height: auto;
+        max-height: 80vh;
+      }
+
+      .plyr--video {
+        background: #000;
+      }
+
+      .plyr__control--overlaid {
+        background: rgba(255, 255, 255, 0.9);
+        color: #000;
+      }
+
+      .plyr__control--overlaid:hover {
+        background: #fff;
+      }
+
+      .plyr__controls {
+        background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.7));
+      }
+
+      .plyr__control {
+        color: #fff;
+      }
+
+      .plyr__control:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .plyr__progress__buffer,
+      .plyr__volume__display {
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .plyr__progress__container {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .rating-badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        padding: 4px 8px;
+        font-size: 12px;
+        font-weight: bold;
+        z-index: 10;
+      }
+
+      .rating-e { background: #ff0000; color: #fff; }
+      .rating-q { background: #ffff00; color: #000; }
+      .rating-s { background: #00ff00; color: #fff; }
+
+      /* Sidebar */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .info-box, .tags-box {
+        border: 1px solid #fff;
+        background: #000;
+        padding: 16px;
+      }
+
+      .box-title {
+        font-size: 18px;
+        font-weight: normal;
+        margin-bottom: 16px;
+      }
+
+      .info-item {
+        margin-bottom: 12px;
+      }
+
+      .info-label {
+        font-size: 14px;
+        color: #888;
+      }
+
+      .info-value {
+        font-size: 16px;
+        color: #fff;
+      }
+
+      .view-full-btn {
+        width: 100%;
+        padding: 12px;
+        background: #fff;
+        color: #000;
+        border: 1px solid #fff;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: normal;
+        transition: all 0.2s;
+        margin-top: 16px;
+      }
+
+      .view-full-btn:hover {
+        background: #e0e0e0;
+      }
+
+      /* Tags */
+      .tags-container {
+        max-height: 300px;
+        overflow-y: auto;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+
+      .tag {
+        padding: 4px 8px;
+        background: #000;
+        color: #fff;
+        border: 1px solid #fff;
+        font-size: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .tag:hover {
+        background: #333;
+      }
+
+      /* Recommended Posts */
+      .recommended-section {
+        margin-top: 20px;
+        border: 1px solid #fff;
+        background: #000;
+        padding: 24px;
+      }
+
+      .recommended-title {
+        font-size: 20px;
+        font-weight: normal;
+        margin-bottom: 24px;
+      }
+
+      .recommended-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 16px;
+      }
+
+      .post-card {
+        border: 1px solid #fff;
+        background: #000;
+        cursor: pointer;
+        transition: border-color 0.2s;
+      }
+
+      .post-card:hover {
+        border-color: #888;
+      }
+
+      .post-preview {
+        position: relative;
+        width: 100%;
+        padding-bottom: 56.25%;
+        background: #000;
+        overflow: hidden;
+      }
+
+      .post-preview img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .post-video-overlay {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0,0,0,0.6);
+        border-radius: 50%;
+        padding: 8px;
+      }
+
+      .post-video-overlay svg {
+        width: 16px;
+        height: 16px;
+        fill: #fff;
+      }
+
+      .post-duration {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        background: rgba(0,0,0,0.75);
+        color: #fff;
+        font-size: 10px;
+        padding: 2px 4px;
+        border-radius: 2px;
+      }
+
+      .post-rating {
+        position: absolute;
+        top: 4px;
+        left: 4px;
+        padding: 2px 4px;
+        font-size: 10px;
+        font-weight: bold;
+        border-radius: 2px;
+      }
+
+      .post-info {
+        padding: 6px;
+      }
+
+      .post-stats {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #fff;
+      }
+
+      /* Loading & Error States */
+      .loading, .error {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        text-align: center;
+      }
+
+      .spinner {
+        width: 48px;
+        height: 48px;
+        border: 3px solid #333;
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 16px;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .error-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+      }
+
+      .error-message {
+        font-size: 18px;
+        color: #ff4444;
+        margin-bottom: 16px;
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .sidebar {
+          grid-template-columns: 1fr;
+        }
+
+        .recommended-grid {
+          grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        }
+      }
+
+  body
+    #app
+      .loading#loadingState
+        .spinner
+        p Loading video...
+
+      .error#errorState(style="display: none;")
+        .error-icon ❌
+        p.error-message#errorMessage Error loading video
+        button.close-btn(onclick="window.close()") Close Tab
+
+      .container#mainContent(style="display: none;")
+        // Header
+        header.header
+          .header-content
+            button.close-btn(onclick="window.close()") ← Close
+            h1.post-title#postTitle Video #ID
+            div(style="width: 80px")
+
+        // Main Content
+        .main-grid
+          // Video Panel
+          .video-panel
+            .video-container#mediaContainer
+              .rating-badge#ratingBadge(style="display: none;")
+              
+              // Video player (hidden initially)
+              #videoPlayerContainer(style="display: none;")
+                video#videoPlayer(
+                  controls
+                  crossorigin
+                  playsinline
+                )
+              
+              // GIF player (hidden initially)
+              #gifContainer.gif-container(style="display: none;")
+                img#gifPlayer.gif-player
+                .gif-controls
+                  button#playPauseBtn.gif-control-btn ⏸ Pause
+                  button#restartBtn.gif-control-btn 🔄 Restart
+                  span.gif-status Playing...
+
+          // Sidebar
+          .sidebar
+            // Post Information
+            .info-box
+              h3.box-title Video Information
+              
+              .info-item#artistInfo(style="display: none;")
+                .info-label Artist:
+                .info-value#artistName
+
+              .info-item#uploaderInfo(style="display: none;")
+                .info-label Uploader:
+                .info-value#uploaderName
+              
+              .info-item#durationInfo(style="display: none;")
+                .info-label Duration:
+                .info-value#videoDuration
+              
+              .info-item
+                .info-label Favorites:
+                .info-value#favCount 0
+              
+              .info-item
+                .info-label Score:
+                .info-value#scoreCount 0
+              
+              .info-item
+                .info-label Size:
+                .info-value#videoSize
+              
+              .info-item
+                .info-label File:
+                .info-value#fileSize
+              
+              button.view-full-btn#viewFullBtn View Full Video
+
+            // Tags
+            .tags-box#tagsBox(style="display: none;")
+              h3.box-title Tags
+              .tags-container#tagsContainer
+
+        // Recommended Posts
+        .recommended-section#recommendedSection(style="display: none;")
+          h2.recommended-title Recommended Videos
+          .recommended-grid#recommendedGrid
+
+    script.
+      // Global variables
+      let currentPost = null;
+      let videoUrl = null;
+      let player = null;
+      
+      // Get video ID from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const videoId = urlParams.get('id');
+      const postId = urlParams.get('postId'); // Get the actual post ID
+      
+      // Decode video URL
+      function decodeVideoUrl() {
+        if (!videoId) return null;
+        try {
+          return atob(videoId);
+        } catch (e) {
+          return null;
+        }
+      }
+      
+      // Show/hide states
+      function showLoading() {
+        document.getElementById('loadingState').style.display = 'flex';
+        document.getElementById('errorState').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'none';
+      }
+      
+      function showError(message) {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('errorState').style.display = 'flex';
+        document.getElementById('mainContent').style.display = 'none';
+        document.getElementById('errorMessage').textContent = message;
+      }
+      
+      function showContent() {
+        document.getElementById('loadingState').style.display = 'none';
+        document.getElementById('errorState').style.display = 'none';
+        document.getElementById('mainContent').style.display = 'block';
+      }
+      
+      // Format file size
+      function formatFileSize(bytes) {
+        if (!bytes) return 'Unknown';
+        const mb = bytes / 1024 / 1024;
+        return mb.toFixed(1) + ' MB';
+      }
+      
+      // Format duration
+      function formatDuration(seconds) {
+        if (!seconds) return 'Unknown';
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins}:${secs.toString().padStart(2, '0')}`;
+      }
+      
+      // Check if URL is a GIF
+      function isGifUrl(url) {
+        return url.toLowerCase().includes('.gif') || url.toLowerCase().includes('image/gif');
+      }
+      
+      // Load video data
+      async function loadVideoData() {
+        showLoading();
+        
+        videoUrl = decodeVideoUrl();
+        if (!videoUrl) {
+          showError('Invalid video URL');
+          return;
+        }
+        
+        try {
+          // Check if it's a GIF
+          if (isGifUrl(videoUrl)) {
+            await initializeGif(videoUrl);
+          } else {
+            await initializeVideo(videoUrl);
+          }
+          
+          // Update post title
+          document.getElementById('postTitle').textContent = `Video #${postId || 'Unknown'}`;
+          
+          // Try to fetch post details if we have an ID
+          if (postId) {
+            fetchPostDetails(postId);
+            fetchRecommendedPosts(postId);
+          } else {
+            // Show basic info without API data
+            document.getElementById('fileSize').textContent = 'N/A';
+            document.getElementById('favCount').textContent = '-';
+            document.getElementById('scoreCount').textContent = '-';
+
+            // Hide artist and uploader info if no data
+            document.getElementById('artistInfo').style.display = 'none';
+            document.getElementById('uploaderInfo').style.display = 'none';
+            document.getElementById('durationInfo').style.display = 'none';
+          }
+          
+          showContent();
+          
+        } catch (error) {
+          console.error('Error:', error);
+          showError('Failed to load video');
+        }
+      }
+      
+      // Initialize video player
+      async function initializeVideo(url) {
+        const videoContainer = document.getElementById('videoPlayerContainer');
+        const videoElement = document.getElementById('videoPlayer');
+        
+        // Show video container
+        videoContainer.style.display = 'block';
+        
+        // Set video source
+        videoElement.src = url;
+        
+        // Initialize Plyr player
+        player = new Plyr('#videoPlayer', {
+          controls: [
+            'play-large',
+            'play',
+            'progress',
+            'current-time',
+            'duration',
+            'mute',
+            'volume',
+            'settings',
+            'pip',
+            'airplay',
+            'fullscreen'
+          ],
+          settings: ['quality', 'speed'],
+          speed: { selected: 1, options: [0.5, 0.75, 1, 1.25, 1.5, 2] },
+          ratio: '16:9',
+          invertTime: false,
+          keyboard: { focused: true, global: false },
+          tooltips: { controls: true, seek: true }
+        });
+        
+        // Update view button to open Sankaku Complex post page
+        document.getElementById('viewFullBtn').onclick = function() {
+          if (postId) {
+            // Open the Sankaku Complex post page
+            const sankakuUrl = `https://www.sankakucomplex.com/posts/${postId}`;
+            window.open(sankakuUrl, '_blank');
+          } else {
+            // Fallback to opening the direct video URL
+            let originalUrl = url;
+            
+            if (currentPost && currentPost.original_file_url) {
+              originalUrl = currentPost.original_file_url;
+            } else if (url.startsWith('/media/')) {
+              // Reconstruct original URL using same logic as media.js
+              const mediaPath = url.substring(7); // Remove '/media/'
+              
+              if (mediaPath.includes('data/preview') || mediaPath.includes('data/sample')) {
+                originalUrl = `https://v.sankakucomplex.com/${mediaPath}`;
+              } else if (mediaPath.startsWith('data/')) {
+                originalUrl = `https://s.sankakucomplex.com/${mediaPath}`;
+              } else {
+                originalUrl = `https://is.sankakucomplex.com/${mediaPath}`;
+              }
+            }
+            
+            window.open(originalUrl, '_blank');
+          }
+        };
+        
+        // Get video dimensions when metadata loads
+        videoElement.addEventListener('loadedmetadata', function() {
+          document.getElementById('videoSize').textContent = `${videoElement.videoWidth}×${videoElement.videoHeight}`;
+        });
+      }
+      
+      // Initialize GIF player
+      async function initializeGif(url) {
+        const gifContainer = document.getElementById('gifContainer');
+        const gifElement = document.getElementById('gifPlayer');
+        
+        // Show GIF container
+        gifContainer.style.display = 'flex';
+        
+        // Set GIF source
+        gifElement.src = url;
+        
+        // Initialize GIF controls
+        initGifControls(gifElement);
+        
+        // Update view button
+        document.getElementById('viewFullBtn').textContent = 'View Full GIF';
+        document.getElementById('viewFullBtn').onclick = function() {
+          if (postId) {
+            // Open the Sankaku Complex post page
+            const sankakuUrl = `https://www.sankakucomplex.com/posts/${postId}`;
+            window.open(sankakuUrl, '_blank');
+          } else {
+            // Fallback to opening the direct GIF URL
+            let originalUrl = url;
+            
+            if (currentPost && currentPost.original_file_url) {
+              originalUrl = currentPost.original_file_url;
+            } else if (url.startsWith('/media/')) {
+              // Reconstruct original URL using same logic as media.js
+              const mediaPath = url.substring(7); // Remove '/media/'
+              
+              if (mediaPath.includes('data/preview') || mediaPath.includes('data/sample')) {
+                originalUrl = `https://v.sankakucomplex.com/${mediaPath}`;
+              } else if (mediaPath.startsWith('data/')) {
+                originalUrl = `https://s.sankakucomplex.com/${mediaPath}`;
+              } else {
+                originalUrl = `https://is.sankakucomplex.com/${mediaPath}`;
+              }
+            }
+            
+            window.open(originalUrl, '_blank');
+          }
+        };
+        
+        // Get GIF dimensions when loaded
+        gifElement.onload = function() {
+          document.getElementById('videoSize').textContent = `${gifElement.naturalWidth}×${gifElement.naturalHeight}`;
+        };
+      }
+      
+      // Initialize GIF controls
+      function initGifControls(gifElement) {
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const restartBtn = document.getElementById('restartBtn');
+        const statusSpan = document.querySelector('.gif-status');
+        
+        let isPlaying = true;
+        let originalSrc = gifElement.src;
+        
+        // Play/Pause functionality
+        playPauseBtn.addEventListener('click', function() {
+          if (isPlaying) {
+            // Pause by creating a canvas with the current frame
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = gifElement.naturalWidth;
+            canvas.height = gifElement.naturalHeight;
+            ctx.drawImage(gifElement, 0, 0);
+            
+            gifElement.src = canvas.toDataURL();
+            playPauseBtn.innerHTML = '▶ Play';
+            statusSpan.textContent = 'Paused';
+            isPlaying = false;
+          } else {
+            // Resume by restoring original source
+            gifElement.src = originalSrc;
+            playPauseBtn.innerHTML = '⏸ Pause';
+            statusSpan.textContent = 'Playing...';
+            isPlaying = true;
+          }
+        });
+        
+        // Restart functionality
+        restartBtn.addEventListener('click', function() {
+          gifElement.src = originalSrc + '?' + Date.now(); // Add timestamp to force reload
+          if (!isPlaying) {
+            playPauseBtn.innerHTML = '⏸ Pause';
+            statusSpan.textContent = 'Playing...';
+            isPlaying = true;
+          }
+        });
+        
+        // Click on GIF to toggle play/pause
+        gifElement.addEventListener('click', function() {
+          playPauseBtn.click();
+        });
+      }
+      
+      // Fetch post details from API
+      async function fetchPostDetails(postId) {
+        try {
+          const response = await fetch(`/api/posts/${postId}`);
+          if (!response.ok) return;
+          
+          const post = await response.json();
+          
+          // Store original URLs before they get processed
+          if (post.file_url && post.file_url.includes('/media/')) {
+            // Extract path after /media/
+            const mediaPath = post.file_url.split('/media/')[1];
+            
+            // Use same logic as media.js router
+            if (mediaPath.includes('data/preview') || mediaPath.includes('data/sample')) {
+              post.original_file_url = `https://v.sankakucomplex.com/${mediaPath}`;
+            } else if (mediaPath.startsWith('data/')) {
+              post.original_file_url = `https://s.sankakucomplex.com/${mediaPath}`;
+            } else {
+              post.original_file_url = `https://is.sankakucomplex.com/${mediaPath}`;
+            }
+          } else if (post.file_url) {
+            // Already an original URL
+            post.original_file_url = post.file_url;
+          }
+          
+          currentPost = post;
+
+          // Find artist (creator) from tags
+          let artistTag = null;
+          if (post.tags && Array.isArray(post.tags)) {
+            artistTag = post.tags.find(tag => tag.creator);
+          }
+
+          // Update artist information
+          if (artistTag) {
+            document.getElementById('artistInfo').style.display = 'block';
+            document.getElementById('artistName').textContent = artistTag.name_en || artistTag.name || 'Unknown';
+          }
+
+          // Update uploader information
+          if (post.author) {
+            document.getElementById('uploaderInfo').style.display = 'block';
+            document.getElementById('uploaderName').textContent = post.author.name || 'Unknown';
+          }
+          
+          if (post.video_duration) {
+            document.getElementById('durationInfo').style.display = 'block';
+            document.getElementById('videoDuration').textContent = formatDuration(post.video_duration);
+          }
+          
+          document.getElementById('favCount').textContent = post.fav_count || 0;
+          document.getElementById('scoreCount').textContent = post.total_score || 0;
+          document.getElementById('fileSize').textContent = formatFileSize(post.file_size);
+          
+          // Set rating badge
+          const rating = post.rating || 's';
+          const ratingBadge = document.getElementById('ratingBadge');
+          ratingBadge.textContent = rating.toUpperCase();
+          ratingBadge.className = 'rating-badge rating-' + rating;
+          ratingBadge.style.display = 'block';
+          
+          // Display tags
+          let tagsToDisplay = [];
+          
+          // Handle both v1 (tags object) and v2 (tags array) formats
+          if (post.tags) {
+            if (Array.isArray(post.tags)) {
+              // v2 format - array of tag objects
+              tagsToDisplay = post.tags.map(tag => ({
+                name: tag.tagName || tag.name || tag.name_en,
+                type: tag.type,
+                count: tag.post_count || tag.count || 0
+              }));
+            } else if (typeof post.tags === 'object') {
+              // v1 format - tags object
+              tagsToDisplay = Object.entries(post.tags).map(([name, data]) => ({
+                name,
+                type: data.type,
+                count: data.post_count || 0
+              }));
+            }
+          } else if (post.tag_names && Array.isArray(post.tag_names)) {
+            // Fallback to tag_names array
+            tagsToDisplay = post.tag_names.map(name => ({
+              name,
+              type: 0,
+              count: 0
+            }));
+          }
+          
+          if (tagsToDisplay.length > 0) {
+            document.getElementById('tagsBox').style.display = 'block';
+            const tagsContainer = document.getElementById('tagsContainer');
+            tagsContainer.innerHTML = '';
+            
+            // Sort by type
+            tagsToDisplay.sort((a, b) => a.type - b.type);
+            
+            tagsToDisplay.forEach(tag => {
+              const tagEl = document.createElement('span');
+              tagEl.className = 'tag';
+              tagEl.textContent = tag.name.replace(/_/g, ' ');
+              tagEl.onclick = () => {
+                window.open(`/?tags=${encodeURIComponent(tag.name)}`, '_blank');
+              };
+              tagsContainer.appendChild(tagEl);
+            });
+          }
+          
+        } catch (error) {
+          console.error('Error fetching post details:', error);
+        }
+      }
+      
+      // Fetch recommended posts
+      async function fetchRecommendedPosts(postId) {
+        try {
+          const response = await fetch(`/api/recommended?id=${postId}&limit=12`);
+          if (!response.ok) return;
+          
+          const posts = await response.json();
+          if (posts.length === 0) return;
+          
+          document.getElementById('recommendedSection').style.display = 'block';
+          const grid = document.getElementById('recommendedGrid');
+          grid.innerHTML = '';
+          
+          posts.forEach(post => {
+            const card = createPostCard(post);
+            grid.appendChild(card);
+          });
+          
+        } catch (error) {
+          console.error('Error fetching recommended posts:', error);
+        }
+      }
+      
+      // Create post card element
+      function createPostCard(post) {
+        const card = document.createElement('div');
+        card.className = 'post-card';
+        
+        const isVideo = post.file_type?.startsWith('video/') || post.video_duration;
+        const preview = post.preview_url || post.sample_url;
+        const rating = post.rating || 's';
+        
+        card.innerHTML = `
+          <div class="post-preview">
+            <img src="${preview}" alt="Post ${post.id}" loading="lazy">
+            ${isVideo ? `
+              <div class="post-video-overlay">
+                <svg viewBox="0 0 20 20">
+                  <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" fill="white"/>
+                </svg>
+              </div>
+              ${post.video_duration ? `<div class="post-duration">${formatDuration(post.video_duration)}</div>` : ''}
+            ` : ''}
+            <div class="post-rating rating-${rating}">${rating.toUpperCase()}</div>
+          </div>
+          <div class="post-info">
+            <div class="post-stats">
+              <span>♥ ${post.fav_count || 0}</span>
+              <span>★ ${post.total_score || 0}</span>
+              <span>${post.width}×${post.height}</span>
+            </div>
+          </div>
+        `;
+        
+        card.onclick = () => {
+          if (isVideo) {
+            const videoUrl = post.file_url || post.sample_url;
+            window.open(`/video?id=${btoa(videoUrl)}&postId=${post.id}`, '_blank');
+          } else {
+            const imgUrl = post.file_url || post.sample_url || preview;
+            window.open(`/image?id=${btoa(imgUrl)}&postId=${post.id}`, '_blank');
+          }
+        };
+        
+        return card;
+      }
+      
+      // Initialize
+      document.addEventListener('DOMContentLoaded', () => {
+        loadVideoData();
+      });

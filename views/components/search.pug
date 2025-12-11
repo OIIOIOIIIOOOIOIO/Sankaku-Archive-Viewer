@@ -1,0 +1,14 @@
+.search-section
+  form.search-form#searchForm
+    .search-input-wrapper
+      input#searchInput(type="text" placeholder="Search tags..." autocomplete="off")
+      #tagSuggestions.suggestions.hidden
+    button(type="submit") Search
+    button#refreshBtn(type="button") Refresh
+  
+  .quick-tags
+    button.quick-tag(type="button" onclick="addTag('order:popular')") Popular
+    button.quick-tag(type="button" onclick="addTag('video')") Video
+    button.quick-tag(type="button" onclick="addTag('animated')") Animated
+    button.quick-tag(type="button" onclick="addTag('duration:>=30')") 30s+
+    button.quick-tag(type="button" onclick="addTag('order:quality')") Quality
