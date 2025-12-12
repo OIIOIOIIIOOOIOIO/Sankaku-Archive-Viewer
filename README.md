@@ -126,3 +126,5 @@ I'm not responsible for anything. We never met.
 This code fell from the sky. ☁️
 
 ¯\_(ツ)_/¯
+
+![Visitor Count](https://visitor-badge.laobi.icu/badge?page_id=OIIOIOIIIOOOIOIO.Sankaku-Archive-Viewer)
